@@ -1,14 +1,26 @@
-import java.util.Scanner;
+/**
+ * Wraps a Scanner and provides validated input methods.
+ */import java.util.Scanner;
 
 
-public class SafeInputObject {
+
+public class SafeInputObj {
     Scanner pipe;
 
-    public SafeInputObject(){this.pipe = new Scanner(System.in);}
+    /** Uses System.in as the input source. */
+    public SafeInputObj(){this.pipe = new Scanner(System.in);}
 
-    public SafeInputObject(Scanner in){this.pipe = in;}
+    /**
+     * Uses the provided scanner (useful for tests).
+     * @param in scanner to read from
+     */
+    public SafeInputObj(Scanner in){this.pipe = in;}
 
-
+    /**
+     * Prompts until a non-empty string is entered.
+     * @param prompt message shown to the user
+     * @return the non-empty input text
+     */
     public String getNonZeroLenString(String prompt)
     {
         String retString = "";
@@ -22,6 +34,11 @@ public class SafeInputObject {
 
     }
 
+    /**
+     * Prompts until an int in [low..high] is entered.
+     * @param prompt message
+     * @return validated int
+     */
     public int getRangedInt(String prompt, int low, int high)
     {
         int retVal = 0;
@@ -54,7 +71,7 @@ public class SafeInputObject {
         return retVal;
     }
 
-
+    /** Prompts until any int is entered. @return the int value */
     public int getInt(String prompt)
     {
         int retVal = 0;
@@ -80,9 +97,11 @@ public class SafeInputObject {
         return retVal;
     }
 
-
-
-    public double getRangedDouble(String prompt, int low, int high)
+    /**
+     * Prompts until a double in [low..high] is entered.
+     * @return validated double
+     */
+    public double getRangedDouble(String prompt, double low, double high)
     {
         double retVal = 0;
         String trash = "";
@@ -114,7 +133,7 @@ public class SafeInputObject {
         return retVal;
     }
 
-
+    /** Prompts until any double is entered. @return the double value */
     public double getDouble(String prompt)
     {
         double retVal = 0;
@@ -140,7 +159,11 @@ public class SafeInputObject {
         return retVal;
     }
 
-
+    /**
+     * Prompts for Y/N and returns true for Y/y, false for N/n.
+     * @param prompt message
+     * @return boolean return
+     */
     public boolean getYNConfirm(String prompt)
     {
         boolean retVal = true;
@@ -171,7 +194,12 @@ public class SafeInputObject {
         return retVal;
     }
 
-
+    /**
+     * Prompts until input matches the given regex pattern.
+     * @param prompt message
+     * @param regExPattern
+     * @return the matching input
+     */
     public String getRegExString(String prompt, String regExPattern)
     {
         String response = "";

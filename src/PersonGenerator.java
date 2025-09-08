@@ -22,7 +22,7 @@ public class PersonGenerator {
         boolean done = false;
 
         Scanner in = new Scanner(System.in);
-        SafeInputObject sio = new SafeInputObject(in);
+        SafeInputObj sio = new SafeInputObj(in);
 
         ArrayList<Person> perps = new ArrayList<>();
         Person perp;
@@ -45,8 +45,6 @@ public class PersonGenerator {
             done = sio.getYNConfirm("Are you done? (y/n): ");
 
         }while(!done);
-
-
 
 
         try

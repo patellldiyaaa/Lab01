@@ -72,7 +72,10 @@ public class PersonReader
                         title = fields[3].trim();
                         yearOfBirth = Integer.parseInt(fields[4].trim());
                         System.out.printf("\n%-8s%-15s%-15s%-6s%6d", id, firstName, lastName, title, yearOfBirth);
-                    } else {
+                        Person p = new Person(id, firstName, lastName, title, yearOfBirth);
+                        perps.add(p);
+                    }
+                    else {
                         System.out.println("Found a record that may be corrupt: ");
                         System.out.println(l);
                     }
